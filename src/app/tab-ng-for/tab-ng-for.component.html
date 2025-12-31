@@ -1,0 +1,99 @@
+
+
+       <ul class="nav nav-pills bg-dark text-white">
+            <li class="nav-item">
+                <a 
+                (click)="selectedSkills='html'"
+                href="javascript:;" 
+                [ngClass]="{
+                    active: selectedSkills.toLowerCase().includes('html')
+                }"
+                class="nav-link">
+                    HTML
+                </a>
+            </li>
+             <li class="nav-item">
+                <a 
+                (click)="onSkillsChange('css')"
+                href="javascript:;" 
+                [ngClass]="{
+                    active: selectedSkills.toLowerCase().includes('css')
+                }"
+                class="nav-link">
+                    CSS
+                </a>
+            </li>
+             <li class="nav-item">
+                <a 
+                (click)="selectedSkills='javascript'"
+                href="javascript:;" 
+                [ngClass]="{
+                    active: selectedSkills.toLowerCase().includes('javascript')
+                }"
+                class="nav-link">
+                   JAVASCRIPT 
+                </a>
+            </li>
+             <li class="nav-item">
+                <a 
+                (click)="onSkillsChange('angular')"
+                [ngClass]="{
+                    active:selectedSkills.toLowerCase().includes('angular')
+                }"
+                href="javascript:;" class="nav-link">
+                   ANGULAR
+                </a>
+            </li>
+       </ul>
+
+       <div class="card"  *ngIf="selectedSkills.toLowerCase().includes('html')">
+            <div class="card-body">
+               <strong>Html </strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor 
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            </div>
+       </div>
+       <div class="card"  *ngIf="selectedSkills.toLowerCase().includes('css')">
+            <div class="card-body">
+                <strong>Css </strong>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor 
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </div>
+       </div>
+       <div class="card">
+            <div class="card-body" *ngIf="selectedSkills.toLowerCase().includes('javascript')">
+                <strong>Javascript </strong>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor 
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            </div>
+       </div>
+       <div class="card">
+            <div class="card-body" *ngIf="selectedSkills.toLowerCase().includes('angular')">
+                <strong>Angular </strong>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor 
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+            </div>
+       </div>
+   
+
+       <hr>
+
+       <ul class="nav nav-pills bg-dark text-white">
+            <li class="nav-item" *ngFor="let games of gamesArray">
+                <a
+                (click)="selectedGames=games.gamesName"
+                 href="javascript:;" 
+                 [ngClass]="{
+                    active: selectedGames.toLowerCase().includes(games.gamesName.toLowerCase())
+                 }"
+                 class="nav-link">{{games.gamesName}}</a>
+            </li>
+       </ul>
+       <ng-container *ngFor="let games of gamesArray">
+            <div class="card" *ngIf="selectedGames === games.gamesName">
+                <div class="card-body">
+                    <strong>{{games.gamesName | uppercase}}</strong>
+                     {{games.content}}
+                </div>
+            </div>
+       </ng-container>
